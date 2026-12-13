@@ -1,0 +1,36 @@
+.overview p + p { margin-top: 1em; }
+.caption {
+  display: flex;
+  gap: .85rem;
+  margin-top: .75rem;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--subtle);
+}
+.caption span { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.controls, .cues {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.controls {
+  margin-top: 1rem;
+  justify-content: space-between;
+  font-size: .87rem;
+  color: var(--subtle);
+}
+.controls button { cursor: pointer; color: var(--ink); }
+.controls button:is([aria-pressed="true"], :hover) { background: var(--accent); }
+.controls + .grid { margin-top: .9rem; }
+.grid button { cursor: zoom-in; }
+.workflow { margin-top: clamp(1rem, 2.6vw, 2.8rem); }
+.source { margin-top: 1.25rem; }
+@media (max-width: 700px) {
+  .controls + .grid { grid-template-columns: 1fr; }
+  .cues { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .cues button { width: 100%; justify-content: center; padding-inline: .2rem; font-size: .83rem; }
+}
+.story h1 { text-wrap: balance; }
+.story h1 { max-width: 11em; }
+.story section video.stage { min-height: 15rem; object-fit: contain; background: black; }
