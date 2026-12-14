@@ -25,7 +25,6 @@
 .controls + .grid { margin-top: .9rem; }
 .grid button { cursor: zoom-in; }
 .workflow { margin-top: clamp(1rem, 2.6vw, 2.8rem); }
-.source { margin-top: 1.25rem; }
 @media (max-width: 700px) {
   .controls + .grid { grid-template-columns: 1fr; }
   .cues { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }

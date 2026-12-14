@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Media, Project } from "../content/projects";
-import { Icon } from "./icon";
 import { ProjectCredits } from "./project-credits";
 import { FilmHero, GalleryItem, useProjectGallery } from "./project-gallery";
 import styles from "./meea-story.module.css";
@@ -166,9 +165,6 @@ export function MeeaStory({ project }: { project: Project }) {
         ["Motion Design and Show Systems", "Vrajesh Pithadiya"],
         ["3D Modelling", "Hardik Shukla"],
       ]} />
-      <a className={`text-link ${styles.source}`} href="https://vrajesh.design/work/meea-2026/">
-        Project footage via Vrajesh Pithadiya <Icon name="upRight" />
-      </a>
     </div>
   );
 }
