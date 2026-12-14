@@ -167,18 +167,18 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "rabena", title: "Rabena - Gemstones", client: "Rabena",
-    cardDescription: "Six gemstones turn in 3D, revealing how light catches polished facets and rough crystals.",
-    industry: "Gemstones", format: "Material and Organic Form Study",
+    slug: "rabena", title: "Rabena Gemstones", client: "Rabena",
+    cardDescription: "Six gemstone rotations adapt to different languages, openings and social formats in After Effects.",
+    industry: "Gemstones", format: "Product CGI and Motion Systems",
     kind: "candidate",
-    overview: "Rabena wanted to introduce its range of gemstones on social media. The brief was to bring six stones together in a 3D catalogue, each turning through 360°.",
+    overview: "A retrospective After Effects study adapting Rabena’s original gemstone catalogue across products, languages and social formats.",
     focus: ["Organic Form", "Refraction", "Surface Texture"],
     challenge: "A pear-cut ruby catches the light in sharp flashes. On an amethyst cluster, dozens of smaller faces catch it at once. The challenge was to keep the depth of colour in each stone while letting those differences come through as it turned.",
     technicalExecution: "The two sapphires show the difference most clearly. On the pink sapphire, a highlight travels along the polished edge, then disappears as the next facet turns into view. On the rough blue sapphire, light breaks up across the uneven surface and reveals layers of blue beneath it.",
     cover: { src: "/work/rabena/collection.webp", width: 2340, height: 1440, alt: "Six gemstones cast coloured shadows on a pale surface, with a pear-cut ruby and pink sapphire between four rough crystals." },
     gallery: [
       ["amethyst", "Amethyst"], ["ruby", "Ruby"], ["aquamarine", "Aquamarine"],
-      ["rawsapphire", "Rough sapphire"], ["pinksapphire", "Pink sapphire"], ["peridot", "Peridot"],
+      ["rawsapphire", "Blue sapphire"], ["pinksapphire", "Pink sapphire"], ["peridot", "Peridot"],
     ].map(([file, name]) => ({
       kind: "video" as const, src: `/work/rabena/${file}.mp4`, poster: `/work/rabena/${file}.webp`,
       alt: name, width: 1080, height: 1350,

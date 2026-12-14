@@ -451,6 +451,18 @@ main > .inner-page, main > .contact-page, .hero-content { animation: page-reveal
 }
 .narzo-finals > button:first-child { grid-column: 1 / -1; }
 .stone { margin: 0; min-width: 0; }
-.stone figcaption { display: flex; align-items: center; justify-content: space-between; font: 500 1.2rem/1.2 var(--display-font); }
+.stone figcaption { margin-top: clamp(.75rem, 1vw, 1rem); display: flex; align-items: center; justify-content: space-between; font: 500 1.2rem/1.2 var(--display-font); }
 .stone figcaption button { cursor: pointer; min-height: 44px; min-width: 44px; text-align: right; }
 .stone figcaption button:hover { text-decoration: underline; }
+.tata-story .rabena-formats { grid-template-columns: 1920fr 607fr; align-items: start; }
+.rabena-single, .rabena-proofs { margin-top: clamp(1rem, 2.6vw, 2.8rem); }
+.rabena-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.rabena-filters label { display: grid; gap: .4rem; }
+.rabena-filters select { width: 100%; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: var(--corner); padding: .6rem; }
+.tata-story .rabena-proofs img { height: clamp(19rem, 45vw, 38rem); object-fit: contain; background: #e8e7e4; }
+@media (max-width: 650px) {
+  .rabena-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tata-story .rabena-formats { grid-template-columns: 1fr; }
+}
+
+.rabena-render-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(10rem, 1fr); gap: .75rem; overflow-x: auto; padding-bottom: .5rem; }

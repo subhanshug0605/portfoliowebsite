@@ -35,6 +35,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
               <div>
                 <h3>
                   {project.title} <Icon name="upRight" />
+                  {project.slug === "rabena" && <span className="project-subtitle">Adaptive Visual System</span>}
                   {project.slug === "tata-power-ez-homes" && (
                     <span className="project-subtitle">Visual System</span>
                   )}

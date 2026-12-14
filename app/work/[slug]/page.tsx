@@ -4,7 +4,7 @@ import { FilmGallery, MotionStory, SummitStory } from "../../../components/motio
 import { FilmHero, GalleryItem, ProjectGallery } from "../../../components/project-gallery";
 import { ProjectCredits } from "../../../components/project-credits";
 import { TataStory } from "../../../components/tata-story";
-import { StoneRotation } from "../../../components/stone-rotation";
+import { RabenaStory } from "../../../components/rabena-story";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Icon } from "../../../components/icon";
@@ -38,7 +38,8 @@ export default async function CaseStudy({ params }: Props) {
   const isRabena = project.slug === "rabena";
   const lead = project.film ?? (project.motionStory ? undefined : project.cover);
   const items = [...(lead ? [lead] : []), ...(project.gallery ?? [])];
-  const story = slug === "springhealth" ? <SpringHealth project={project} /> :
+  const story = isRabena ? <RabenaStory project={project} /> :
+    slug === "springhealth" ? <SpringHealth project={project} /> :
     slug === "youtube-creator-summit" ? <SummitStory project={project} /> :
     project.motionStory ? <MotionStory project={project} /> :
     slug === "meea-2026" ? <MeeaStory project={project} /> :
@@ -61,7 +62,7 @@ export default async function CaseStudy({ params }: Props) {
         {project.credits && <ProjectCredits entries={project.credits} />}
       </div>
     ) :
-    (project.slug === "realme-narzo" || isRabena) && project.cover ? (
+    project.slug === "realme-narzo" && project.cover ? (
       <div className="tata-story">
         <header className="hero-frame case-hero still-hero">
           <GalleryItem media={project.cover} eager />
@@ -77,9 +78,9 @@ export default async function CaseStudy({ params }: Props) {
             <h2>BRIEF</h2>
             <p>{project.overview}</p>
           </div>
-          <aside className="project-credit" aria-label={isRabena ? "Study focus" : "My role"}>
-            <span className="eyebrow">{isRabena ? "Study focus" : "My role"}</span>
-            {(project.focus ?? project.roles)?.map(role => <strong key={role}>{role}</strong>)}
+          <aside className="project-credit" aria-label="My role">
+            <span className="eyebrow">My role</span>
+            {project.roles?.map(role => <strong key={role}>{role}</strong>)}
           </aside>
         </section>
         <section className="offset">
@@ -88,22 +89,15 @@ export default async function CaseStudy({ params }: Props) {
             <p>{project.challenge}</p>
           </div>
         </section>
-        {isRabena ? (
-          <section>
-            <h2>360° STUDIES</h2>
-            <div className="media-pair products">
-              {project.gallery?.map(media => <StoneRotation key={media.src} media={media} />)}
-            </div>
-          </section>
-        ) : <section>
+        <section>
           <h2>FINAL KEY VISUALS</h2>
           <div className="media-pair narzo-finals">
             {items.map(media => <GalleryItem key={media.src} media={media} />)}
           </div>
-        </section>}
+        </section>
         <section className="offset">
           <div className="copy">
-            <h2>{isRabena ? "LIGHT AND SURFACE" : "TECHNICAL EXECUTION"}</h2>
+            <h2>TECHNICAL EXECUTION</h2>
             <p>{project.technicalExecution}</p>
           </div>
         </section>
@@ -156,7 +150,7 @@ export default async function CaseStudy({ params }: Props) {
 
   return (
     <article className={story ? "wrap film-page" : "wrap inner-page detail-page"}>
-      {items.length && slug !== "springhealth" ? <ProjectGallery items={items} film={project.film}>{content}</ProjectGallery> : content}
+      {items.length && !isRabena && slug !== "springhealth" ? <ProjectGallery items={items} film={project.film}>{content}</ProjectGallery> : content}
       <nav className="project-pagination" aria-label="Project navigation">
         <a href={`/work/${previous.slug}/`}><span><Icon name="left" /> Previous project</span>{previous.title}</a>
         <a href={`/work/${next.slug}/`}><span>Next project <Icon name="right" /></span>{next.title}</a>
