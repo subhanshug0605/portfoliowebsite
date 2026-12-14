@@ -25,9 +25,11 @@ export default function Home() {
       <section className="wrap work-section" id="selected-work" aria-labelledby="selected-title">
         <div className="section-heading">
           <h2 id="selected-title">Selected Work<span>.</span></h2>
-          <a href="/work/" className="text-link"><Icon name="work" />Work index</a>
         </div>
         <ProjectGrid projects={projects.slice(0, 4)} />
+        <div className="work-more">
+          <a href="/work/" className="text-link"><Icon name="work" />Show more</a>
+        </div>
       </section>
       <section className="practice-section">
         <div className="wrap practice-inner">

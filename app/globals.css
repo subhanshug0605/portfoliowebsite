@@ -132,7 +132,8 @@ main > .inner-page, main > .contact-page, .hero-content { animation: page-reveal
 .work-section { scroll-margin-top: 1.5rem; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: clamp(1.6rem, 3vw, 3.3rem); }
 .section-heading h2, .case-hero h1, .page-intro h1, .contact-band h2 { margin: 0; font-size: clamp(2.56rem, 5.68vw, 6.8rem); line-height: .91; font-family: var(--display-font); font-weight: 600; letter-spacing: .01em; }
-.section-heading .text-link { white-space: nowrap; }
+.section-heading .text-link, .work-more .text-link { white-space: nowrap; }
+.work-more { display: flex; justify-content: flex-end; margin-top: clamp(1.8rem, 3.2vw, 3.4rem); }
 .project-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1rem, 2vw, 2.5rem); row-gap: clamp(2.1rem, 4.2vw, 4.7rem); }
 .project-card { grid-column: span 6; min-width: 0; }
 .project-card:nth-child(6n + 1), .project-card:nth-child(6n + 5) { grid-column: span 7; }
