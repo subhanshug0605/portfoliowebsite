@@ -1,6 +1,6 @@
 export const site = {
   name: "Subhanshu",
-  positioning: "Visual storytelling through motion, CGI and creative technology.",
+  positioning: "Visual storytelling through Motion, CGI and Creative technology.",
   intro: "Subhanshu Gajbhiye works across motion design, CGI and creative technology, from product films and brand campaigns to architectural visualisation and live visuals.",
   availability: "Open to international collaboration",
   location: "",
