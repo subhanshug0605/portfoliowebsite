@@ -11,11 +11,10 @@ export default function Contact() {
       <div className="wrap inner-page contact-layout">
         <header className="page-intro">
           <h1>Let’s work<br />together.</h1>
-          <p>I’m Subhanshu Gajbhiye. I’m open to senior motion design and CGI roles, and collaborations with studios, agencies and brands.</p>
+          <p>I’m Subhanshu Gajbhiye. I’m open to motion design and CGI roles, and collaborations with studios, agencies and brands.</p>
         </header>
         <div className="contact-details">
           <h2>Get in touch</h2>
-          <p>For a project, send a short brief, timeline and budget range. For a role, share the team, responsibilities and working hours.</p>
           {site.location && <p>{site.location}</p>}
           {site.email
             ? <a href={`mailto:${site.email}`} className="button button-dark contact-email"><Icon name="mail" />{site.email}</a>

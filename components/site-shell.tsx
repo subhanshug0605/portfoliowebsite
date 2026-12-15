@@ -16,7 +16,7 @@ export function SocialLinks() {
   return socials.length ? (
     <ul className="social-links" aria-label="Social profiles">
       {socials.map(([label, url]) => {
-        const icon = label === "Instagram" ? "instagram" : label === "LinkedIn" ? "linkedin" : "upRight";
+        const icon = label === "Instagram" ? "instagram" : label === "LinkedIn" ? "linkedin" : label === "Behance" ? "behance" : "upRight";
         return <li key={label}><a href={url}><Icon name={icon} />{label}</a></li>;
       })}
     </ul>
@@ -32,14 +32,20 @@ export function Footer() {
           <p>{site.positioning}</p>
         </div>
         <nav className="footer-links" aria-label="Footer">
+          <p className="eyebrow">Navigation</p>
           <a className="text-link" href="/work/"><Icon name="work" />Work</a>
+          <a className="text-link" href="/about/"><Icon name="person" />About</a>
           <a className="text-link" href="/contact/"><Icon name="mail" />Contact</a>
-          <a className="text-link" href="/about/#employment"><Icon name="briefcase" />CV</a>
         </nav>
         <div className="footer-links">
-          <SocialLinks />
+          <p className="eyebrow">Contact</p>
           <a className="text-link" href={`mailto:${site.email}`}><Icon name="mail" />Email</a>
           <a className="text-link" href={`tel:${site.mobile.replace(/\s/g, "")}`}><Icon name="phone" />Call</a>
+          <a className="text-link" href="/about/#employment"><Icon name="briefcase" />CV</a>
+        </div>
+        <div className="footer-links">
+          <p className="eyebrow">Social</p>
+          <SocialLinks />
         </div>
       </div>
     </footer>

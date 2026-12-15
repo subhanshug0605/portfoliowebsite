@@ -9,7 +9,7 @@ export const site = {
   socials: {
     Instagram: "https://www.instagram.com/subhanshu.visuals",
     LinkedIn: "https://www.linkedin.com/in/subhanshug0605/",
-    Behance: "",
+    Behance: "https://www.behance.net/subhanshu",
   },
   homeLoop: "/home-loop.mp4",
   reel: "",
