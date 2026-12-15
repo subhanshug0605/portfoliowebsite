@@ -112,7 +112,7 @@ export function MeeaStory({ project }: { project: Project }) {
 
   return (
     <div className={`tata-story ${styles.story}`}>
-      <FilmHero film={film} cover={cover} title={title} format={format} playLabel="Play teaser" />
+      <FilmHero film={film} cover={cover} title={title} subtitle={project.subtitle ?? format} playLabel="Play teaser" />
       <section className="brief-layout">
         <div className={`copy ${styles.overview}`}>
           <h2>OVERVIEW</h2>

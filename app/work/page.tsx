@@ -13,7 +13,6 @@ export default function Work() {
           <h1>Selected Work<span>.</span></h1>
           <ShowreelLink />
         </div>
-        <p>Motion design for live events, product films, CGI and brand campaigns.</p>
       </header>
       <ProjectGrid projects={projects} />
     </section>

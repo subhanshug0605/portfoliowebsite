@@ -20,7 +20,6 @@ export function ProjectFilm() {
         <video autoPlay muted loop className="reel-background" playsInline poster="/work/tata/automation.webp" src="/work/tata/tata_visualizating_atomation.mp4" aria-hidden="true" />
         <div className="hero-content">
           <div>
-            <p className="eyebrow">Product film series</p>
             <h1>TATA Power<br />EZ Homes. <span className="tata-subtitle">Visual System</span></h1>
           </div>
           <button onClick={openFilm} type="button" className="button button-light" aria-haspopup="dialog">

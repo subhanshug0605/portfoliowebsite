@@ -86,8 +86,8 @@ export function GalleryItem({ media, eager, children }: { media: Media; eager?: 
   );
 }
 
-export function FilmHero({ film, cover, title, format, playLabel = "Play full film" }: {
-  film: Media; cover: Media; title?: ReactNode; format?: string; playLabel?: string;
+export function FilmHero({ film, cover, title, subtitle, playLabel = "Play full film" }: {
+  film: Media; cover: Media; title?: ReactNode; subtitle?: string; playLabel?: string;
 }) {
   const { open } = useProjectGallery();
   return (
@@ -98,8 +98,7 @@ export function FilmHero({ film, cover, title, format, playLabel = "Play full fi
       </button>
       <div className="hero-content">
         <div>
-          {format && <p className="eyebrow">{format}</p>}
-          {title && <h1>{title}.</h1>}
+          {title && <h1>{title}. {subtitle && <span className="tata-subtitle">{subtitle}</span>}</h1>}
         </div>
         <button type="button" className="button button-light" aria-haspopup="dialog" onClick={() => open(film.src)}>
           <Icon name="play" /> {playLabel}

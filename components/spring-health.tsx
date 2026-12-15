@@ -21,9 +21,9 @@ const rows = [
 const items = ["film", ...rows.flat()];
 const descriptions: Record<string, string> = {
   "image-01": "Spring Health’s first therapy session in 2016 and the people helped since",
-  "image-02": "Compassionate — We will never abandon anyone",
-  "image-03": "Pragmatic — We are clear on how to address the challenges ahead",
-  "image-04": "Purposeful — We find the way, confident in the value of our knowledge",
+  "image-02": "Compassionate - We will never abandon anyone",
+  "image-03": "Pragmatic - We are clear on how to address the challenges ahead",
+  "image-04": "Purposeful - We find the way, confident in the value of our knowledge",
   "image-05": "Eight illustrated icons on coloured circles",
   "image-06": "Spring Health mobile website",
   "image-07": "Printed brand materials with the leaf symbol",
@@ -78,8 +78,7 @@ export function SpringHealth({ project }: { project: Project }) {
       </button>
       <div className="hero-content">
         <div>
-          <p className="eyebrow">{project.format}</p>
-          <h1>{project.title}.</h1>
+          <h1>{project.title}. <span className="tata-subtitle">{project.subtitle ?? project.format}</span></h1>
         </div>
         <button aria-haspopup="dialog" onClick={() => open(0)}>{play}</button>
       </div>

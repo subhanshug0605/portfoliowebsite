@@ -46,7 +46,7 @@ export default async function CaseStudy({ params }: Props) {
     project.slug === "tata-power-ez-homes" ? <TataStory /> :
     project.film && project.cover ? (
       <div className="tata-story">
-        <FilmHero film={project.film} cover={project.cover} title={project.title} format={project.format} />
+        <FilmHero film={project.film} cover={project.cover} title={project.title} subtitle={project.subtitle ?? project.format} />
         <section className="brief-layout">
           <div className="copy">
             <h2>OVERVIEW</h2>
@@ -68,8 +68,7 @@ export default async function CaseStudy({ params }: Props) {
           <GalleryItem media={project.cover} eager />
           <div className="hero-content">
             <div>
-              <p className="eyebrow">{project.format}</p>
-              <h1>{project.title}.</h1>
+              <h1>{project.title}. <span className="tata-subtitle">{project.subtitle ?? project.format}</span></h1>
             </div>
           </div>
         </header>

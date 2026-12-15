@@ -62,7 +62,7 @@ export const site = {
     ],
     education: {
       institution: "Fergusson College, Pune",
-      degree: "Bachelor of Science — Animation, Interactive Technology, Video Graphics and Special Effects",
+      degree: "Bachelor of Science - Animation, Interactive Technology, Video Graphics and Special Effects",
       year: "2016 – 2019",
     },
   },

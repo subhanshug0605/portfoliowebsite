@@ -4,7 +4,7 @@ import { site, siteUrl } from "../content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Subhanshu — Motion, CGI & Visual Experiences", template: "%s — Subhanshu" },
+  title: { default: "Subhanshu - Motion, CGI & Visual Experiences", template: "%s - Subhanshu" },
   description: site.intro,
   metadataBase: new URL(siteUrl ?? "http://localhost:3000"),
   openGraph: { type: "website", siteName: site.name, description: site.intro },

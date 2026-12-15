@@ -37,15 +37,9 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                   {project.title} <Icon name="upRight" />
                   <span className="project-subtitle">{project.subtitle ?? project.format}</span>
                 </h3>
-                {(project.subtitle || project.kind === "self-initiated") && (
-                  <p>
-                    {project.subtitle ? project.format : null}
-                    {project.kind === "self-initiated" && (project.subtitle ? " · Self-initiated" : "Self-initiated")}
-                  </p>
-                )}
+                {project.kind === "self-initiated" && <p>Self-initiated</p>}
                 <p>{project.cardDescription}</p>
               </div>
-              {project.year && <span className="project-year">{project.year}</span>}
             </div>
           </a>
         </article>

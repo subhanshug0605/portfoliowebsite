@@ -30,7 +30,6 @@ export function Footer() {
         <div className="footer-profile">
           <a href="/" className="wordmark">SUBHANSHU<span>.</span></a>
           <p>{site.positioning}</p>
-          <p className="eyebrow">{site.availability}</p>
         </div>
         <nav className="footer-links" aria-label="Footer">
           <a className="text-link" href="/work/"><Icon name="work" />Work</a>
@@ -55,7 +54,7 @@ export function ContactBand() {
           <h2 id="contact-band-title">Let’s work<br />together.</h2>
         </div>
         <div>
-          <p>For creative collaborations, brand partnerships and senior creative opportunities.</p>
+          <p>For creative collaborations, brand partnerships and creative opportunities.</p>
           <a className="button button-dark" href="/contact/"><Icon name="mail" />Get in touch</a>
         </div>
       </div>

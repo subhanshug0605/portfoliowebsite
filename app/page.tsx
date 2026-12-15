@@ -35,7 +35,7 @@ export default function Home() {
         <div className="wrap practice-inner">
           <p className="eyebrow">About the practice</p>
           <div>
-            <h2>Visual concept<br />to delivery.</h2>
+            <h2>Visual concept<br />to Delivery.</h2>
             <p>I work across motion design, CGI and visual communication, bringing together creative direction, design and technology to tell stories.</p>
             <p>I'm drawn to the decisions that shape a visual before production begins, from finding the right storytelling format to developing systems and workflows that carry an idea through delivery.</p>
             <a className="text-link" href="/about/">More about me<Icon name="right" /></a>

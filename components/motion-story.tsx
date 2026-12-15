@@ -73,7 +73,7 @@ export function SummitStory({ project }: { project: Project }) {
   const loops = useLoopGrid();
   const { film, cover, gallery } = project;
   if (!film || !gallery) return null;
-  const [outline, light, stage, blocking, curtains, paired, left, right, guidelines, actions, counter, closing] = gallery;
+  const [outline, light, stage, blocking, curtains, paired, left, right, actions, counter, closing] = gallery;
   function clip(media: Media) {
     return (
       <GalleryItem media={media}>
@@ -84,7 +84,7 @@ export function SummitStory({ project }: { project: Project }) {
   }
   return (
     <div className="tata-story summit-story" ref={loops}>
-      <FilmHero film={film} cover={cover} title={<>YouTube Creator<br />Summit</>} />
+      <FilmHero film={film} cover={cover} title={<>YouTube Creator<br />Summit 2026</>} subtitle={project.subtitle ?? project.format} />
       <section className="brief-layout">
         <div className="copy">
           <h2>THE IDEA</h2>
@@ -126,16 +126,6 @@ export function SummitStory({ project }: { project: Project }) {
         <div className="media-pair">{clip(left)}{clip(right)}</div>
       </section>
       <section>
-        <div className="summit-reference">
-          <div>
-            <p>I worked within YouTube’s motion guidelines. In the reference film, video frames tilt and slide past one another, and the playback bar follows the action.</p>
-            <p>For the Summit, the building had to stay in place. I used the ledge beneath the dome as a track for the playback bar and kept the quicker transitions inside the wings.</p>
-          </div>
-          <figure>
-            {clip(guidelines)}
-            <figcaption className="eyebrow">Brand reference · YouTube motion system</figcaption>
-          </figure>
-        </div>
         <h3>Motion in the Summit film</h3>
         <p className="copy">The cricket shot continues on the left while the performance on the right gives way to a quick sequence of Share, Like and Subscribe icons.</p>
         {clip(actions)}
@@ -166,8 +156,7 @@ export function MotionStory({ project }: { project: Project }) {
           </GalleryItem>
           <div className="hero-content">
             <div>
-              <p className="eyebrow">{story.disciplines}</p>
-              <h1>{project.title}.</h1>
+              <h1>{project.title}. <span className="tata-subtitle">{project.subtitle ?? project.format}</span></h1>
             </div>
           </div>
         </header>

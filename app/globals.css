@@ -113,6 +113,7 @@ main > .inner-page, main > .contact-page, .hero-content { animation: page-reveal
 .brand-row li:nth-child(2) { --slot-delay: 90ms; }
 .brand-row li:nth-child(3) { --slot-delay: 180ms; }
 .brand-row img { grid-area: 1 / 1; width: min(100%, 12rem); height: clamp(1.9rem, 3.2vw, 2.8rem); object-fit: contain; animation: brand-swap 9s ease-in-out infinite; animation-delay: calc(var(--phase, -300ms) + var(--slot-delay)); }
+.brand-row img[src*="netflix"], .brand-row img[src*="american-tourister"], .brand-row img[src*="boat"] { scale: .86; }
 .brand-row img:nth-child(2) { --phase: -6300ms; }
 .brand-row img:nth-child(3) { --phase: -3300ms; }
 @keyframes brand-swap {
@@ -186,6 +187,8 @@ main > .inner-page, main > .contact-page, .hero-content { animation: page-reveal
 .credits-section h2 { font-size: 1.6rem; font-family: var(--display-font); font-weight: 500; }
 .contact-band, .contact-page { background: var(--accent); }
 .contact-band-inner, .contact-layout { display: grid; grid-template-columns: 1.4fr .6fr; align-items: end; gap: 2rem; padding-block: clamp(3rem, 6vw, 7rem); }
+.contact-band-inner { grid-template-columns: 1fr 1fr; }
+.contact-band-inner p { text-wrap: balance; }
 .contact-band-inner .button { margin-top: .5rem; }
 .site-footer { padding-block: clamp(2.5rem, 5vw, 5rem); }
 .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
@@ -283,7 +286,7 @@ main > .inner-page, main > .contact-page, .hero-content { animation: page-reveal
 @media (max-width: 900px) {
   .hero-frame { min-height: 35rem; }
   .art-canvas { width: 78%; }
-  .contact-band-inner, .contact-layout { grid-template-columns: 1.25fr .75fr; }
+  .contact-layout { grid-template-columns: 1.25fr .75fr; }
 }
 
 @media (max-width: 700px) {
