@@ -15,6 +15,7 @@ export type Project = {
   industry: string;
   cardDescription: string;
   format: string;
+  subtitle?: string;
   year?: string;
   kind: "candidate" | "commissioned" | "self-initiated";
   overview?: string;
@@ -61,7 +62,7 @@ export const projects: Project[] = [
   {
     slug: "tata-power-ez-homes", title: "TATA Power EZ Homes", client: "TATA Power",
     cardDescription: "Five CG films show how 17 smart home products fit into everyday routines.",
-    industry: "Smart Home / Technology", format: "Product Film Series",
+    industry: "Smart Home / Technology", format: "Product Film Series", subtitle: "Visual System",
     kind: "commissioned",
     cover: { src: "/work/tata/cover.webp", width: 1920, height: 1080, alt: "A four-hour timer and airflow graphics appear over a softly lit bedroom." },
     overview: "TATA Power needed to introduce 17 EZ Homes products across five categories. The five-film series had two audiences: people exploring smart homes for the first time and retailers explaining the range in stores, online and at live events.",
@@ -169,7 +170,7 @@ export const projects: Project[] = [
   {
     slug: "rabena", title: "Rabena Gemstones", client: "Rabena",
     cardDescription: "Six gemstone rotations adapt to different languages, openings and social formats in After Effects.",
-    industry: "Gemstones", format: "Product CGI and Motion Systems",
+    industry: "Gemstones", format: "Product CGI and Motion Systems", subtitle: "Adaptive Visual System",
     kind: "candidate",
     overview: "A retrospective After Effects study adapting Rabena’s original gemstone catalogue across products, languages and social formats.",
     focus: ["Organic Form", "Refraction", "Surface Texture"],

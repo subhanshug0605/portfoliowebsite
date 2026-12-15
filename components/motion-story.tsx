@@ -71,7 +71,7 @@ export function FilmGallery({ items }: { items: Media[] }) {
 
 export function SummitStory({ project }: { project: Project }) {
   const loops = useLoopGrid();
-  const { film, cover, title, format, gallery } = project;
+  const { film, cover, gallery } = project;
   if (!film || !gallery) return null;
   const [outline, light, stage, blocking, curtains, paired, left, right, guidelines, actions, counter, closing] = gallery;
   function clip(media: Media) {
@@ -84,10 +84,7 @@ export function SummitStory({ project }: { project: Project }) {
   }
   return (
     <div className="tata-story summit-story" ref={loops}>
-      <header className="page-intro">
-        <p className="eyebrow">{format}</p>
-        <h1>{title}<span>.</span></h1>
-      </header>
+      <FilmHero film={film} cover={cover} title={<>YouTube Creator<br />Summit</>} />
       <section className="brief-layout">
         <div className="copy">
           <h2>THE IDEA</h2>
@@ -98,7 +95,6 @@ export function SummitStory({ project }: { project: Project }) {
           {project.roles?.map(item => <strong key={item}>{item}</strong>)}
         </aside>
       </section>
-      <FilmHero film={film} cover={cover} format="Full film · 01:43" />
       <section>
         <div className="copy">
           <h2>PROCESS</h2>

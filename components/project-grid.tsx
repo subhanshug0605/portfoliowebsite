@@ -35,12 +35,14 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
               <div>
                 <h3>
                   {project.title} <Icon name="upRight" />
-                  {project.slug === "rabena" && <span className="project-subtitle">Adaptive Visual System</span>}
-                  {project.slug === "tata-power-ez-homes" && (
-                    <span className="project-subtitle">Visual System</span>
-                  )}
+                  <span className="project-subtitle">{project.subtitle ?? project.format}</span>
                 </h3>
-                <p>{project.format}{project.kind === "self-initiated" && " · Self-initiated"}</p>
+                {(project.subtitle || project.kind === "self-initiated") && (
+                  <p>
+                    {project.subtitle ? project.format : null}
+                    {project.kind === "self-initiated" && (project.subtitle ? " · Self-initiated" : "Self-initiated")}
+                  </p>
+                )}
                 <p>{project.cardDescription}</p>
               </div>
               {project.year && <span className="project-year">{project.year}</span>}
