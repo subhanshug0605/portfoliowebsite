@@ -12,7 +12,7 @@ export function AudiF1Story({ project }: { project: Project }) {
       </header>
 
       <section className={styles.film} aria-label="Final film">
-        <video autoPlay muted loop playsInline preload="metadata" aria-label="Audi F1 Singapore Livery final film">
+        <video autoPlay muted loop playsInline preload="metadata" aria-label="Audi F1 final film">
           <source src="/work/audi-f1/film.mp4" type="video/mp4" />
         </video>
         <div>

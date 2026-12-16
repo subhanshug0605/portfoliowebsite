@@ -103,7 +103,7 @@ export const projects: Project[] = [
   },
   {
     slug: "youtube-creator-summit", title: "YouTube Creator Summit 2026", client: "YouTube",
-    categories: ["3D", "Motion"],
+    categories: ["3D", "Motion", "AI"],
     cardDescription: "A film about why content creators matter and the opportunities that open up when they share their work.",
     industry: "Live Events", format: "Event Motion Design", kind: "commissioned",
     approach: "How do you show a creator and what they make in the same shot? The wide frame gave us room for both. With the dome at the centre, each wing could show a different side of the same story.",

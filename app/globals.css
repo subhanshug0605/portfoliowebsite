@@ -148,12 +148,6 @@ main > .inner-page, main > .contact-page, .hero-content { animation: page-reveal
 .project-media { aspect-ratio: 1.65; overflow: hidden; }
 .project-card:nth-child(6n + 1) .project-media, .project-card:nth-child(6n + 5) .project-media { aspect-ratio: 1.95; }
 .project-card:nth-child(6n + 2) .project-media, .project-card:nth-child(6n + 6) .project-media { aspect-ratio: 1.39; }
-@media (min-width: 701px) {
-  .project-card[data-project="meea-2026"] { grid-column: 1 / -1; }
-  .project-card[data-project="meea-2026"] .project-media { aspect-ratio: 2.65; }
-  .project-card[data-project="meea-2026"] ~ .project-card { grid-column: span 6; }
-  .project-card[data-project="meea-2026"] ~ .project-card .project-media { aspect-ratio: 1.55; }
-}
 .project-media :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 .project-link[href="/work/mismatched/"] .project-media img { object-position: left center; }
 .project-link:hover :is(img, video) { transform: scale(1.035); }

@@ -5,7 +5,7 @@ function evidence(file: string, caption: string) {
 }
 
 export const audiF1Project: Project = {
-  slug: "audi-f1-singapore-livery",
+  slug: "audi-f1",
   title: "Audi F1",
   client: "",
   industry: "Motorsport",
