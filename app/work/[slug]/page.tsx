@@ -7,6 +7,7 @@ import { TataStory } from "../../../components/tata-story";
 import { RabenaStory } from "../../../components/rabena-story";
 import { LouisVuittonStory } from "../../../components/louis-vuitton-story";
 import { UnileverStory } from "../../../components/unilever-story";
+import { AudiF1Story } from "../../../components/audi-f1-story";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Icon } from "../../../components/icon";
@@ -41,6 +42,7 @@ export default async function CaseStudy({ params }: Props) {
   const lead = project.film ?? (project.motionStory ? undefined : project.cover);
   const items = [...(lead ? [lead] : []), ...(project.gallery ?? [])];
   const story = isRabena ? <RabenaStory project={project} /> :
+    slug === "audi-f1-singapore-livery" ? <AudiF1Story project={project} /> :
     slug === "louis-vuitton-spec-ad" ? <LouisVuittonStory /> :
     slug === "unilever-beauty-wellbeing" ? <UnileverStory /> :
     slug === "springhealth" ? <SpringHealth project={project} /> :

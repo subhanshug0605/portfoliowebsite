@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ProjectGrid } from "../../components/project-grid";
+import { ProjectFilters } from "../../components/project-filters";
 import { ShowreelLink } from "../../components/showreel";
 import { projects } from "../../content/projects";
 
@@ -14,7 +14,7 @@ export default function Work() {
           <ShowreelLink />
         </div>
       </header>
-      <ProjectGrid projects={projects} />
+      <ProjectFilters projects={projects} />
     </section>
   );
 }

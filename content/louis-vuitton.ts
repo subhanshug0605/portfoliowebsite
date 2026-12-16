@@ -9,11 +9,12 @@ const cover = {
 
 export const louisVuittonProject = {
   slug: "louis-vuitton-spec-ad",
-  title: "Louis Vuitton Spec Ad",
+  title: "Louis Vuitton",
   subtitle: "AI Video Pipeline",
   client: "",
   industry: "Fashion & Apparel",
   format: "AI-generated product film",
+  categories: ["Motion", "AI"],
   kind: "self-initiated",
   cardDescription: "An AI-generated handbag film built around consistent lighting, materials and styling across shots.",
   overview: "This self-initiated spec ad tested an AI video workflow for a Louis Vuitton handbag. The film went from storyboard to finished edit without a camera, crew or physical product.",

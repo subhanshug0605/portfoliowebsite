@@ -1,0 +1,20 @@
+.story { padding-top: clamp(2rem, 6vw, 5rem); }
+.film, .stage { display: grid; gap: 1.25rem 2.5rem; }
+.film { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; margin: 2.5rem 0 4rem; }
+.film video, .stage img, .stage video { display: block; width: 100%; border-radius: var(--corner); background: #171420; }
+.film video { width: auto; max-width: 100%; height: auto; justify-self: center; }
+.stage { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); padding: 1.75rem 0; border-top: 1px solid var(--line); }
+.story h2, .stage h3 { font-family: var(--display-font); font-weight: 500; line-height: 1.12; }
+.story h2 { font-size: clamp(1.65rem, 3vw, 2.65rem); margin: 0 0 1rem; }
+.subtitle { display: block; margin-top: .35em; font-size: clamp(1.25rem, 2.2vw, 2.5rem); font-weight: 500; line-height: 1.15; color: var(--accent-ink); }
+.stage h3 { font-size: clamp(1.25rem, 2.3vw, 1.75rem); margin: 0; }
+.film p, .stage p { max-width: 63ch; margin: 0 0 .8rem; }
+.stage figure { margin: 1rem 0 0; }
+.stage video { width: auto; max-width: 100%; height: auto; }
+.stage figcaption { margin-top: .5rem; font-size: .875rem; color: var(--subtle); }
+.note { border-top: 1px solid var(--line); padding: 1.5rem 0; margin: 0; color: var(--subtle); font-size: .92rem; }
+
+@media (max-width: 42rem) {
+  .film, .stage { grid-template-columns: minmax(0, 1fr); }
+  .film { margin-bottom: 2.5rem; }
+}

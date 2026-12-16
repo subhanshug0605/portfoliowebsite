@@ -67,6 +67,7 @@ export const unileverProject = {
   client: "Unilever",
   industry: "Beauty & Wellbeing",
   format: "Product CGI and Motion",
+  categories: ["3D", "Motion", "Social", "AI", "Key Visual"],
   year: "2026",
   kind: "commissioned",
   cardDescription: "Product CGI, key visuals and motion studies for Nexxus, Dove and Murad.",

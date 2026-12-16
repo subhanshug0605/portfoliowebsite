@@ -1,5 +1,7 @@
 import { louisVuittonProject } from "./louis-vuitton";
 import { unileverProject } from "./unilever";
+import { audiF1Project } from "./audi-f1";
+import type { ProjectCategory } from "./project-categories";
 
 export type Media = {
   src: string;
@@ -18,6 +20,7 @@ export type Project = {
   industry: string;
   cardDescription: string;
   format: string;
+  categories: readonly ProjectCategory[];
   subtitle?: string;
   year?: string;
   kind: "candidate" | "commissioned" | "self-initiated";
@@ -26,7 +29,8 @@ export type Project = {
   approach?: string;
   contribution?: string;
   collaborators?: string[];
-  process?: { title: string; text: string }[];
+  process?: { title: string; text: string; evidence?: { src: string; caption: string } }[];
+  source?: { url: string; credit: string };
   roles?: string[];
   focus?: string[];
   technicalExecution?: string;
@@ -65,6 +69,7 @@ function summitClip(name: string, alt: string, width = 1600, height = 600): Medi
 export const projects: Project[] = [
   {
     slug: "tata-power-ez-homes", title: "TATA Power EZ Homes", client: "TATA Power",
+    categories: ["3D", "Motion"],
     cardDescription: "Five CG films show how 17 smart home products fit into everyday routines.",
     industry: "Smart Home / Technology", format: "Product Film Series", subtitle: "Visual System",
     kind: "commissioned",
@@ -88,6 +93,7 @@ export const projects: Project[] = [
   },
   {
     slug: "springhealth", title: "Spring Health", client: "Spring Health",
+    categories: ["3D", "Motion", "Branding"],
     cardDescription: "Leaf shapes and soft typography introduce Spring Health’s new identity, moving from 3D animation into live footage.",
     industry: "Mental Health", format: "Brand Reveal", year: "2023",
     kind: "candidate",
@@ -97,6 +103,7 @@ export const projects: Project[] = [
   },
   {
     slug: "youtube-creator-summit", title: "YouTube Creator Summit 2026", client: "YouTube",
+    categories: ["3D", "Motion"],
     cardDescription: "A film about why content creators matter and the opportunities that open up when they share their work.",
     industry: "Live Events", format: "Event Motion Design", kind: "commissioned",
     approach: "How do you show a creator and what they make in the same shot? The wide frame gave us room for both. With the dome at the centre, each wing could show a different side of the same story.",
@@ -128,6 +135,7 @@ export const projects: Project[] = [
   },
   {
     slug: "american-tourister", title: "American Tourister", client: "American Tourister",
+    categories: ["3D", "Motion", "Social"],
     successMetric: {
       value: "22.4M",
       label: "Instagram views",
@@ -163,8 +171,10 @@ export const projects: Project[] = [
   },
   louisVuittonProject,
   unileverProject,
+  audiF1Project,
   {
     slug: "realme-narzo", title: "realme Narzo 60 Pro", client: "realme",
+    categories: ["3D", "Key Visual"],
     cardDescription: "Close-ups with Kyra highlight the circular camera housing and the phone’s orange and black finishes.",
     industry: "Consumer Technology", format: "Product Launch KV",
     kind: "candidate",
@@ -180,6 +190,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rabena", title: "Rabena Gemstones", client: "Rabena",
+    categories: ["3D", "Motion", "Social"],
     cardDescription: "Six gemstone rotations adapt to different languages, openings and social formats in After Effects.",
     industry: "Gemstones", format: "Product CGI and Motion Systems", subtitle: "Adaptive Visual System",
     kind: "candidate",
@@ -198,6 +209,7 @@ export const projects: Project[] = [
   },
   {
     slug: "meea-2026", title: "Middle East Event Awards 2026", client: "Middle East Event Awards",
+    categories: ["Motion"],
     cardDescription: "Data-driven graphics bring 228 nominees across 35 award categories to eight LED screens.",
     industry: "Live Events", format: "Event Motion Design", year: "2026",
     kind: "candidate",
@@ -225,6 +237,7 @@ export const projects: Project[] = [
   },
   {
     slug: "royals", title: "Netflix | The Royals", client: "Netflix",
+    categories: ["Motion"],
     cardDescription: "Animated lettering and a hand-drawn crown introduce the palace as a royal B&B.",
     thumbnail: { src: "/work/royals/thumbnail.jpg", width: 1920, height: 960, alt: "The Royal B&B Experiences lettering and hand-drawn crown over the palace at night." },
     industry: "Entertainment", format: "In-show Motion Design", kind: "commissioned",
@@ -256,6 +269,7 @@ export const projects: Project[] = [
   },
   {
     slug: "mismatched", title: "Netflix | Mismatched", client: "Netflix",
+    categories: ["Motion"],
     cardDescription: "The motion design follows the story that inspires the students to build their app.",
     thumbnail: { src: "/work/mismatched/thumbnail.jpg", width: 1920, height: 960, alt: "Dimple shakes hands on a $50 million deal against green Wish List graphics." },
     motionStory: {
