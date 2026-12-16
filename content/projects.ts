@@ -69,7 +69,7 @@ function summitClip(name: string, alt: string, width = 1600, height = 600): Medi
 export const projects: Project[] = [
   {
     slug: "tata-power-ez-homes", title: "TATA Power EZ Homes", client: "TATA Power",
-    categories: ["3D", "Motion"],
+    categories: ["3D", "Motion", "Pipeline"],
     cardDescription: "Five CG films show how 17 smart home products fit into everyday routines.",
     industry: "Smart Home / Technology", format: "Product Film Series", subtitle: "Visual System",
     kind: "commissioned",
@@ -190,7 +190,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rabena", title: "Rabena Gemstones", client: "Rabena",
-    categories: ["3D", "Motion", "Social"],
+    categories: ["3D", "Motion", "Social", "Pipeline"],
     cardDescription: "Six gemstone rotations adapt to different languages, openings and social formats in After Effects.",
     industry: "Gemstones", format: "Product CGI and Motion Systems", subtitle: "Adaptive Visual System",
     kind: "candidate",
@@ -209,7 +209,7 @@ export const projects: Project[] = [
   },
   {
     slug: "meea-2026", title: "Middle East Event Awards 2026", client: "Middle East Event Awards",
-    categories: ["Motion"],
+    categories: ["Motion", "Pipeline"],
     cardDescription: "Data-driven graphics bring 228 nominees across 35 award categories to eight LED screens.",
     industry: "Live Events", format: "Event Motion Design", year: "2026",
     kind: "candidate",
