@@ -1,0 +1,33 @@
+.section {
+  padding-block: clamp(2.5rem, 5vw, 5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.heading { padding-top: clamp(2.5rem, 6vw, 6rem); margin-bottom: clamp(1.75rem, 4vw, 4.5rem); }
+.section.section h2 { font-size: clamp(1.85rem, 4vw, 4rem); margin-bottom: clamp(1.2rem, 2.5vw, 2.5rem); }
+.lead { margin: clamp(1.75rem, 4vw, 4rem) 0 0; }
+.lead button { display: block; }
+
+.grid, .portraits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  margin-top: 1.25rem;
+}
+
+.portraits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid figure, .singleFilm figure { margin: 0; }
+.grid figcaption, .lead figcaption, .singleFilm figcaption { margin-top: .45rem; color: var(--subtle); font-size: .85rem; }
+
+.portraits video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--corner);
+}
+
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .portraits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

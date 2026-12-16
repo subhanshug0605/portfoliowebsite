@@ -1,3 +1,6 @@
+import { louisVuittonProject } from "./louis-vuitton";
+import { unileverProject } from "./unilever";
+
 export type Media = {
   src: string;
   alt: string;
@@ -30,6 +33,7 @@ export type Project = {
   outcome?: string;
   reflection?: string;
   film?: Media;
+  successMetric?: { value: string; label: string; sourceUrl: string; sourceLabel: string };
   credits?: [role: string, ...names: string[]][];
   cover: Media;
   thumbnail?: Media;
@@ -124,6 +128,12 @@ export const projects: Project[] = [
   },
   {
     slug: "american-tourister", title: "American Tourister", client: "American Tourister",
+    successMetric: {
+      value: "22.4M",
+      label: "Instagram views",
+      sourceUrl: "https://www.instagram.com/reels/CtovxajsMkE/",
+      sourceLabel: "Watch the original reel",
+    },
     cardDescription: "Kyra travels from Paris to Venice with a mint suitcase that doubles as a tea table.",
     credits: [
       ["Studio", "Lucid Mountain"],
@@ -151,6 +161,8 @@ export const projects: Project[] = [
       touristerFrame("still-6", "Kyra wearing sunglasses in the back seat of a car."),
     ],
   },
+  louisVuittonProject,
+  unileverProject,
   {
     slug: "realme-narzo", title: "realme Narzo 60 Pro", client: "realme",
     cardDescription: "Close-ups with Kyra highlight the circular camera housing and the phone’s orange and black finishes.",

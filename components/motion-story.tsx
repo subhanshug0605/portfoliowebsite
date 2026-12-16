@@ -36,6 +36,16 @@ function useLoopGrid(paused?: boolean) {
   return grid;
 }
 
+export function ProductLoop({ film }: { film: Media }) {
+  const grid = useLoopGrid();
+  return (
+    <div ref={grid}>
+      <video src={film.src} poster={film.poster} width={film.width} height={film.height}
+        muted playsInline loop preload="metadata" aria-label={film.alt} />
+    </div>
+  );
+}
+
 export function FilmGallery({ items }: { items: Media[] }) {
   const [paused, setPaused] = useState<boolean>();
   const grid = useLoopGrid(paused);

@@ -1,0 +1,56 @@
+.referenceSection {
+  padding-block: clamp(1.6rem, 3.5vw, 3.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.references {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: 1.25rem;
+}
+
+.references figure { margin: 0; }
+.references figcaption {
+  margin-top: .5rem;
+  font-size: .85rem;
+  color: var(--subtle);
+}
+
+.steps {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 1fr) 2fr;
+  gap: .5rem 1rem;
+}
+
+.steps li + li {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.steps h3 {
+  margin: .2rem 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.36rem);
+  line-height: 1.2;
+}
+.tool { color: var(--accent-ink); }
+
+.steps li p, .results li {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.results { margin: 0; }
+.results li + li { margin-top: .45rem; }
+
+@media (max-width: 520px) {
+  .references, .steps li { grid-template-columns: 1fr; }
+}

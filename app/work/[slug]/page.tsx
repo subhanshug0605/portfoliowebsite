@@ -5,6 +5,8 @@ import { FilmHero, GalleryItem, ProjectGallery } from "../../../components/proje
 import { ProjectCredits } from "../../../components/project-credits";
 import { TataStory } from "../../../components/tata-story";
 import { RabenaStory } from "../../../components/rabena-story";
+import { LouisVuittonStory } from "../../../components/louis-vuitton-story";
+import { UnileverStory } from "../../../components/unilever-story";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Icon } from "../../../components/icon";
@@ -39,6 +41,8 @@ export default async function CaseStudy({ params }: Props) {
   const lead = project.film ?? (project.motionStory ? undefined : project.cover);
   const items = [...(lead ? [lead] : []), ...(project.gallery ?? [])];
   const story = isRabena ? <RabenaStory project={project} /> :
+    slug === "louis-vuitton-spec-ad" ? <LouisVuittonStory /> :
+    slug === "unilever-beauty-wellbeing" ? <UnileverStory /> :
     slug === "springhealth" ? <SpringHealth project={project} /> :
     slug === "youtube-creator-summit" ? <SummitStory project={project} /> :
     project.motionStory ? <MotionStory project={project} /> :
@@ -58,6 +62,17 @@ export default async function CaseStudy({ params }: Props) {
             {project.roles?.map(role => <strong key={role}>{role}</strong>)}
           </aside>
         </section>
+        {project.successMetric && (
+          <section className="project-success" aria-label="Campaign results">
+            <p>
+              <strong>{project.successMetric.value}</strong>{" "}
+              <span className="eyebrow">{project.successMetric.label}</span>
+            </p>
+            <a className="text-link" href={project.successMetric.sourceUrl}>
+              {project.successMetric.sourceLabel} <Icon name="upRight" />
+            </a>
+          </section>
+        )}
         {project.gallery && <FilmGallery items={project.gallery} />}
         {project.credits && <ProjectCredits entries={project.credits} />}
       </div>
