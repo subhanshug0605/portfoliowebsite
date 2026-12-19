@@ -441,6 +441,11 @@ main > .inner-page, main > .contact-page, .hero-content { animation: page-reveal
 .summit-reference p + p { margin-top: 1em; }
 .summit-story figure { margin: 0; }
 .summit-story figcaption { margin-top: .7rem; color: var(--subtle); }
+.summit-story .copy p + p { margin-top: 1em; }
+.summit-story .copy p + h3 { margin-top: 1.5em; }
+.summit-source { display: inline-flex; margin-top: 1.1rem; }
+.summit-inline-source { text-decoration: underline; text-underline-offset: .15em; }
+.summit-story .summit-venue { margin-block: clamp(1.5rem, 3vw, 3rem); }
 .summit-story section > .gallery-trigger + :is(h3, p.copy) { margin-top: clamp(1.5rem, 3vw, 3rem); }
 .summit-story section > .gallery-trigger { margin-top: clamp(1rem, 2.6vw, 2.8rem); }
 @media (max-width: 700px) {

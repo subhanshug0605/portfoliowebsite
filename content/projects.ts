@@ -104,13 +104,16 @@ export const projects: Project[] = [
   {
     slug: "youtube-creator-summit", title: "YouTube Creator Summit 2026", client: "YouTube",
     categories: ["3D", "Motion", "AI"],
-    cardDescription: "A film about why content creators matter and the opportunities that open up when they share their work.",
-    industry: "Live Events", format: "Event Motion Design", kind: "commissioned",
-    approach: "How do you show a creator and what they make in the same shot? The wide frame gave us room for both. With the dome at the centre, each wing could show a different side of the same story.",
+    cardDescription: "Projection mapping at Raffles Udaipur celebrating India's creators and the opportunities their work opens up.",
+    industry: "Live Events", format: "Projection Mapping", kind: "commissioned",
+    overview: "In November 2026, the YouTube Creator Summit brought 100 of India’s leading creators together with YouTube India’s leadership at Raffles Udaipur. Under the theme ‘Cut to the Future’, the summit explored how creators shape culture, build businesses and find new audiences.",
+    approach: "For the evening celebrations, we developed projection mapping content for the hotel's façade. The film celebrates the journey from making and sharing a video to building a community, and the opportunities that follow.",
+    challenge: "The building itself defined the composition. The central dome and columns became fixed points in the frame, while the two wings gave us space to tell parallel stories. Motion, 3D and AI-generated footage had to work within that architectural structure.",
+    source: { url: "https://in.eventfaqs.com/2026/11/25/communique-india-creates-an-island-of-culture-for-youtube-creator-summit-2026-in-udaipur/", credit: "Event coverage · EVENTFAQS" },
     roles: ["Motion Designer", "Editor", "3D Generalist"],
     film: summitClip("film", "YouTube Creator Summit film", 1920, 720),
     cover: summitClip("reveal", "Red outlines reveal the dome, columns and stage curtains"),
-    thumbnail: { src: "/work/youtube-creator-summit/thumbnail.png", alt: "Puppets drawing the curtains beneath the YouTube play button", width: 3500, height: 1312 },
+    thumbnail: { src: "/work/youtube-creator-summit/thumbnail2.jpg", alt: "YouTube Creator Summit visuals projected onto the building at night", width: 1280, height: 853 },
     gallery: [
       summitFrame("outline", "Red outlines establish the silhouette of the building"),
       summitFrame("light", "Light picks out the central dome and columns"),
@@ -123,6 +126,7 @@ export const projects: Project[] = [
       summitClip("actions", "The right wing transitions from a performance to YouTube’s share, like and subscribe controls"),
       summitClip("counter", "A strip of images winds across the façade before the counters roll"),
       summitClip("closing", "The puppets return as the façade fades to a red outline"),
+      { src: "/work/youtube-creator-summit/thumbnail2.jpg", alt: "The projection show on the Raffles Udaipur façade at night", width: 1280, height: 853 },
     ],
     credits: [
       ["Studio", "Blink Studios"],

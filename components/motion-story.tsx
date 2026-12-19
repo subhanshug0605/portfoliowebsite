@@ -83,7 +83,7 @@ export function SummitStory({ project }: { project: Project }) {
   const loops = useLoopGrid();
   const { film, cover, gallery } = project;
   if (!film || !gallery) return null;
-  const [outline, light, stage, blocking, curtains, paired, left, right, actions, counter, closing] = gallery;
+  const [outline, light, stage, blocking, curtains, paired, left, right, actions, counter, closing, venue] = gallery;
   function clip(media: Media) {
     return (
       <GalleryItem media={media}>
@@ -97,8 +97,11 @@ export function SummitStory({ project }: { project: Project }) {
       <FilmHero film={film} cover={cover} title={<>YouTube Creator<br />Summit 2026</>} subtitle={project.subtitle ?? project.format} />
       <section className="brief-layout">
         <div className="copy">
-          <h2>THE IDEA</h2>
+          <h2>OVERVIEW</h2>
+          <p>{project.overview}</p>
           <p>{project.approach}</p>
+          <p>The participating creators had a combined subscriber base of over <a className="summit-inline-source" href="https://in.linkedin.com/in/priyanka-shahane-03194814" target="_blank" rel="noreferrer">740 million</a>.</p>
+          {project.source && <a className="text-link summit-source" href={project.source.url} target="_blank" rel="noreferrer">{project.source.credit} ↗</a>}
         </div>
         <aside className="project-credit" aria-label="My role">
           <span className="eyebrow">My role</span>
@@ -107,9 +110,10 @@ export function SummitStory({ project }: { project: Project }) {
       </section>
       <section>
         <div className="copy">
-          <h2>PROCESS</h2>
+          <h2>DESIGNING FOR ARCHITECTURE</h2>
+          <p>{project.challenge}</p>
           <h3>Building the 3D stage</h3>
-          <p>The opening introduces the building in stages. Red lines establish its silhouette. Light moves across the dome and columns, drawing the eye to the centre before the puppets pull our attention out towards the wings.</p>
+          <p>The sequence begins by tracing the architecture with red outlines. Light reveals the dome and columns, establishing the building before the curtains open to turn its two wings into stages.</p>
         </div>
         <div className="summit-frames">
           {[outline, light, stage].map((frame, index) => (
@@ -119,30 +123,36 @@ export function SummitStory({ project }: { project: Project }) {
             </figure>
           ))}
         </div>
+        <figure className="summit-venue">
+          <GalleryItem media={venue} />
+          <figcaption className="eyebrow">Projection mapping at Raffles Udaipur</figcaption>
+        </figure>
         <h3>Behind the scenes in Blender</h3>
-        <p className="copy">The final film keeps the camera facing the building head-on. This clay render moves around the original Blender set to show how far the balconies curve back and how the staircase winds through the right wing.</p>
+        <p className="copy">The virtual set creates the impression of depth within a fixed frontal projection. This clay render from the original Blender scene reveals the geometry behind that illusion, including the curved balconies and staircase.</p>
         {clip(blocking)}
         <h3>Opening the stage</h3>
-        <p className="copy">The puppets give the scene change a physical cue. As they pull the curtains apart, the folds in the fabric lead into the curves of the balconies, opening up space for the next story.</p>
+        <p className="copy">Traditional puppetry connects the film to its Indian setting. As the puppets draw back the curtains, the façade becomes a theatre for the creators’ stories.</p>
         {clip(curtains)}
       </section>
       <section>
         <div className="copy">
-          <h2>INTEGRATING AI VIDEO</h2>
-          <p>In the sari sequence, the first view is close enough to follow the woman’s hands as she folds the fabric. The second pulls back to include the phone and the creator behind it. The warm light and the orange sari connect the two AI-generated views across the columns.</p>
+          <h2>FROM EVERYDAY STORIES TO CONTENT</h2>
+          <p>AI-generated video helped bring human stories into the 3D set. In the sari sequence, one wing shows a woman folding fabric while the other reveals someone filming her. The two perspectives show how an everyday skill can be shared with an audience. Matching the light, colour and framing connects the two views across the façade.</p>
         </div>
         {clip(paired)}
         <h3>Details from the left and right wings</h3>
         <div className="media-pair">{clip(left)}{clip(right)}</div>
       </section>
       <section>
-        <h3>Motion in the Summit film</h3>
-        <p className="copy">The cricket shot continues on the left while the performance on the right gives way to a quick sequence of Share, Like and Subscribe icons.</p>
+        <div className="copy">
+          <h2>YOUTUBE IN MOTION</h2>
+          <p>Working within YouTube’s motion guidelines, we translated familiar platform behaviours into architectural graphics. The playback bar runs along the building’s ledge. Share, Like and Subscribe become part of the performance, connecting the act of creating with the community around it.</p>
+        </div>
         {clip(actions)}
-        <p className="copy">For the counter sequence, the two wings become one continuous display. A ribbon of images travels behind the columns, then the spaces between them become slots for the rolling digits.</p>
+        <p className="copy">The film then shifts from individual stories to the collective reach of creators. A ribbon of images travels across the building, followed by rolling digits that take over the spaces between its columns.</p>
         {clip(counter)}
         <h3>Returning to the opening frame</h3>
-        <p className="copy">The puppets return as the light recedes. The building settles back into a red outline, leaving the play button at the centre.</p>
+        <p className="copy">The puppets return to close the theatre, and the architecture fades back to a red outline. The play button remains at the centre, bringing the story back to where every creator begins.</p>
         {clip(closing)}
       </section>
       {project.credits && <ProjectCredits entries={project.credits} />}
