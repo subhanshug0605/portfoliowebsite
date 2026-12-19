@@ -462,7 +462,28 @@ main > .inner-page, main > .contact-page, .hero-content { animation: page-reveal
 .stone figcaption { margin-top: clamp(.75rem, 1vw, 1rem); display: flex; align-items: center; justify-content: space-between; font: 500 1.2rem/1.2 var(--display-font); }
 .stone figcaption button { cursor: pointer; min-height: 44px; min-width: 44px; text-align: right; }
 .stone figcaption button:hover { text-decoration: underline; }
-.tata-story .rabena-formats { grid-template-columns: 1920fr 607fr; align-items: start; }
+.tata-story .media-pair.rabena-formats {
+  grid-template-columns: minmax(0,16fr) minmax(0,12fr) minmax(0,9fr) minmax(0,5.0625fr);
+  align-items: start;
+}
+.rabena-script-steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+}
+.rabena-script-steps li { border-top: 1px solid var(--line); padding-top: 1rem; }
+.tata-story .media-pair.rabena-automation-renders {
+  grid-template-columns: minmax(0,16fr) minmax(0,9fr) minmax(0,5.0625fr);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .tata-story .media-pair.rabena-languages { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .rabena-script-steps { grid-template-columns: repeat(4, minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .tata-story .media-pair.rabena-formats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
 .rabena-single, .rabena-proofs { margin-top: clamp(1rem, 2.6vw, 2.8rem); }
 .rabena-filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
 .rabena-filters label { display: grid; gap: .4rem; }
@@ -470,7 +491,10 @@ main > .inner-page, main > .contact-page, .hero-content { animation: page-reveal
 .tata-story .rabena-proofs img { height: clamp(19rem, 45vw, 38rem); object-fit: contain; background: #e8e7e4; }
 @media (max-width: 650px) {
   .rabena-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tata-story .rabena-formats { grid-template-columns: 1fr; }
+  .tata-story .media-pair.rabena-formats { grid-template-columns: 1fr; }
+  .rabena-script-steps, .tata-story .media-pair.rabena-automation-renders { grid-template-columns: 1fr; }
+  :is(.rabena-formats,.rabena-automation-renders) > .stone:last-child { width: min(70%, 18rem); justify-self: center; }
 }
 
 .rabena-render-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(10rem, 1fr); gap: .75rem; overflow-x: auto; padding-bottom: .5rem; }
+.rabena-render-strip .stone figcaption { justify-content: center; text-align: center; }

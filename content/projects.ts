@@ -198,13 +198,13 @@ export const projects: Project[] = [
     focus: ["Organic Form", "Refraction", "Surface Texture"],
     challenge: "A pear-cut ruby catches the light in sharp flashes. On an amethyst cluster, dozens of smaller faces catch it at once. The challenge was to keep the depth of colour in each stone while letting those differences come through as it turned.",
     technicalExecution: "The two sapphires show the difference most clearly. On the pink sapphire, a highlight travels along the polished edge, then disappears as the next facet turns into view. On the rough blue sapphire, light breaks up across the uneven surface and reveals layers of blue beneath it.",
-    cover: { src: "/work/rabena/collection.webp", width: 2340, height: 1440, alt: "Six gemstones cast coloured shadows on a pale surface, with a pear-cut ruby and pink sapphire between four rough crystals." },
+    cover: { src: "/work/rabena/collection-card.webp", width: 1599, height: 984, alt: "An arrangement of polished and rough gemstones casting coloured light across a pale surface." },
     gallery: [
       ["amethyst", "Amethyst"], ["ruby", "Ruby"], ["aquamarine", "Aquamarine"],
-      ["rawsapphire", "Blue sapphire"], ["pinksapphire", "Pink sapphire"], ["peridot", "Peridot"],
+      ["rawsapphire", "Blue Sapphire"], ["pinksapphire", "Pink Sapphire"], ["peridot", "Peridot"],
     ].map(([file, name]) => ({
-      kind: "video" as const, src: `/work/rabena/${file}.mp4`, poster: `/work/rabena/${file}.webp`,
-      alt: name, width: 1080, height: 1350,
+      kind: "video" as const, src: `/work/rabena/white-bg/${file}.mp4`, poster: `/work/rabena/white-bg/${file}.webp`,
+      alt: name, width: 864, height: 1080,
     })),
   },
   {

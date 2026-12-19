@@ -7,16 +7,31 @@ function clip(file: string, alt: string, width: number, height: number): Media {
   return { kind: "video", src: base + ".mp4", poster: base + ".jpg", alt, width, height };
 }
 
-const wide = clip("aquamarine-wide", "Aquamarine · landscape", 1920, 1080);
-const tall = clip("aquamarine-vertical", "Aquamarine · vertical", 607, 1080);
-const responsive = clip("04-responsive", "Product size across landscape, feed and vertical", 1920, 1080);
-const language = [clip("peridot-fr", "Péridot · French", 1080, 1080), clip("peridot-es", "Peridoto · Spanish", 1080, 1080)];
-const stones = [clip("pink-sapphire-es", "Zafiro rosa · pink sapphire", 1920, 1080), clip("ruby-es", "Rubí · ruby", 1920, 1080)];
+const formats = [
+  clip("exports/aquamarine-en-16x9", "16:9 landscape", 1920, 1080),
+  clip("exports/aquamarine-en-4x3", "4:3", 1440, 1080),
+  clip("exports/aquamarine-en-1x1", "1:1 square", 1080, 1080),
+  clip("exports/aquamarine-en-9x16", "9:16 vertical", 608, 1080),
+];
+const languages = [
+  clip("exports/peridot-en-1x1", "Peridot · English", 1080, 1080),
+  clip("exports/peridot-fr-1x1", "Peridot · French", 1080, 1080),
+  clip("exports/peridot-es-1x1", "Peridot · Spanish", 1080, 1080),
+];
+const stones = [
+  clip("exports/pink-sapphire-en-16x9", "Pink Sapphire · English", 1920, 1080),
+  clip("exports/ruby-en-16x9", "Ruby · English", 1920, 1080),
+];
+const automated = [
+  clip("exports/raw-sapphire-fr-16x9", "Raw Sapphire · French · 16:9", 1920, 1080),
+  clip("exports/amethyst-en-1x1", "Amethyst · English · 1:1", 1080, 1080),
+  clip("exports/ruby-es-9x16", "Ruby · Spanish · 9:16", 608, 1080),
+];
 const bts = [clip("03-controls", "Essential Graphics controls", 1280, 720), clip("06-delivery", "Variation selection and render queue", 1280, 720)];
 
 export function RabenaStory({ project }: { project: Project }) {
   const original = project.gallery ?? [];
-  return <ProjectGallery items={[project.cover, ...original, wide, tall, responsive, ...language, ...stones, ...bts]}>
+  return <ProjectGallery items={[project.cover, ...original, ...formats, ...stones, ...languages, ...automated, ...bts]}>
     <div className="tata-story">
       <header className="hero-frame case-hero still-hero">
         <GalleryItem media={project.cover} eager />
@@ -27,21 +42,32 @@ export function RabenaStory({ project }: { project: Project }) {
         <p>I revisited the catalogue as an independent After Effects study in adaptable motion, lighting and automation. The system carries the original rotations into new layouts and generates the selected language and format variations.</p>
       </div><aside className="project-credit"><span className="eyebrow">Study focus</span><strong>Product CGI</strong><strong>Motion design</strong><strong>Pipeline automation</strong></aside></section>
       <section><h2>CG RENDERS</h2><div className="rabena-render-strip">{original.map(media => <StoneRotation key={media.src} media={media} />)}</div></section>
-      <section><div className="copy"><h2>ONE STONE, TWO LAYOUTS</h2>
-        <p>In landscape, Aquamarine and its title sit side by side. In vertical, the title moves above the stone. Each layout gives the crystal and its title room as the product scale changes.</p></div>
-        <div className="media-pair rabena-formats"><StoneRotation media={wide} /><StoneRotation media={tall} /></div>
-      </section>
-      <section><div className="copy"><h2>ONE CAMPAIGN, MANY VARIATIONS</h2>
-        <p>The same rotation plays at different scales in landscape, feed and vertical layouts. Changing the stone, language or opening creates another campaign version with the same timing and visual identity.</p></div>
-        <div className="rabena-single"><StoneRotation media={responsive} /></div>
+      <section><div className="copy"><h2>ONE STONE, FOUR FORMATS</h2>
+        <p>The same Aquamarine film runs in 16:9, 4:3, 1:1 and 9:16. In the wide layout, the title and stone sit side by side. The other formats stack them and adjust the stone’s scale to fit the frame.</p></div>
+        <div className="media-pair rabena-formats">{formats.map(media => <StoneRotation key={media.src} media={media} />)}</div>
       </section>
       <section><div className="copy"><h2>CHANGING THE PRODUCT</h2>
-        <p>One product selection switches the footage, geometry, accent colour and copy. The opening, feature reveal and end card keep their timing. These two Spanish editions share the landscape master.</p></div>
+        <p>One selection in Essential Graphics switches the gemstone rotation, copy and button colour together. Pink Sapphire and Ruby share the same English landscape layout and animation timing.</p></div>
         <div className="media-pair">{stones.map(media => <StoneRotation key={media.src} media={media} />)}</div>
       </section>
       <section><div className="copy"><h2>LOCALISING THE COPY</h2>
-        <p>These square editions use the same peridot rotation. Switching language loads the product name, description and call to action from JSON. English, French and Spanish are sample campaign translations. Each language also has a replaceable voiceover slot.</p></div>
-        <div className="media-pair">{language.map(media => <StoneRotation key={media.src} media={media} />)}</div>
+        <p>These square editions keep the same Peridot rotation across English, French and Spanish. Switching language loads the gemstone name, description and call to action from the shared copy catalogue.</p></div>
+        <div className="media-pair rabena-languages">{languages.map(media => <StoneRotation key={media.src} media={media} />)}</div>
+      </section>
+
+      <section><div className="copy"><h2>SCRIPTING THE EXPORTS</h2>
+        <p>I set up the campaign in a single After Effects project and used four scripts to take the master comp through to delivery.</p></div>
+        <ol className="rabena-script-steps">
+          <li><h3>01 · Set up the master</h3>
+            <p>Link the gemstone rotations and catalogue copy to Product, Language and Product Scale controls in Essential Graphics.</p></li>
+          <li><h3>02 · Build the formats</h3>
+            <p>Build the delivery comps and check the layout at custom sizes. The same timing carries across the formats.</p></li>
+          <li><h3>03 · Check the variants</h3>
+            <p>Cycle through the product and language combinations to check the footage, copy, button colour and label fit.</p></li>
+          <li><h3>04 · Queue the exports</h3>
+            <p>Create a comp per selected combination, name the output by gemstone, language, size and version, and send it to the Render Queue.</p></li>
+        </ol>
+        <div className="media-pair rabena-automation-renders">{automated.map(media => <StoneRotation key={media.src} media={media} />)}</div>
       </section>
 
       <section><div className="copy"><h2>BEHIND THE SCENES</h2>
